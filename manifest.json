@@ -1,6 +1,6 @@
 {"id":"./","name":"旅費帳","short_name":"旅費帳","lang":"zh-Hant","start_url":"./","scope":"./",
 "display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"portrait",
-"background_color":"#18212F","theme_color":"#18212F",
+"background_color":"#FF8FB1","theme_color":"#FF8FB1",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
 {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
 {"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

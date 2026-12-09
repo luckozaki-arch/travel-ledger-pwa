@@ -1,42 +1,43 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#18212F"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#FF8FB1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon.svg"><title>旅費帳</title>
 <style>
-:root{--bg:#ECEFF3;--ink:#18212F;--mut:#667085;--acc:#0E7C86;--warn:#C8372D;--line:#D5DAE1}
+:root{--bg:#FFF5F8;--ink:#5B4A52;--mut:#9C8790;--acc:#FF8FB1;--acc2:#FF6F9C;--mint:#8EE3C0;--line:#FFD6E3;--warn:#FF6B6B;--pos:#2FA67C}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
-.bar{height:8px;background:#ffffff33;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#5CD0D8}.bar.over i{background:#FF8A80}
-main{padding:12px;max-width:640px;margin:auto}
-.card{background:#fff;border-radius:6px;padding:12px 14px;margin-bottom:10px}.card h4{margin:0 0 6px}
-.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}.it:last-child{border:0}
-small{color:var(--mut)}.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;padding:12px 0;border:0;background:none;font:inherit;color:var(--mut)}nav .on{color:var(--acc);font-weight:700}
-#fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:30px}
-dialog{border:0;border-radius:10px;padding:16px;width:min(92vw,520px);max-height:90vh}
+body{margin:0;color:var(--ink);font:16px/1.55 "Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg) radial-gradient(#FFE0EB 2px,transparent 2.5px) 0 0/22px 22px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:var(--acc);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 28px 28px;box-shadow:0 5px 0 #FFC2D6;font-weight:700}
+.big{font-size:26px;font-variant-numeric:tabular-nums}
+.bar{height:14px;background:#ffffff99;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}.bar.over i{background:#FFE066}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}.card h4{margin:0 0 6px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:2px dotted var(--line)}.it:last-child{border:0}
+small{color:var(--mut)}.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:12px;right:12px;display:flex;background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 4px 0 var(--line);padding:4px}
+nav button{flex:1;padding:6px 0;border:0;background:none;border-radius:22px;font:inherit;font-size:12px;color:var(--mut);line-height:1.2}nav button span{display:block;font-size:20px}nav .on{background:#FFE3EC;color:var(--acc2);font-weight:700}
+#fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:var(--acc2);color:#fff;font-size:30px;box-shadow:0 5px 0 #E0507F}
+dialog{border:3px solid var(--line);border-radius:26px;padding:18px;width:min(92vw,520px);max-height:90vh;color:var(--ink)}dialog::backdrop{background:#5B4A5266}
 label{display:block;margin:8px 0;font-size:14px;color:var(--mut)}
-input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
-fieldset{border:1px solid var(--line);border-radius:6px;margin:8px 0}legend{font-size:14px;color:var(--mut)}
+input,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);background:#fff}input:focus,select:focus{outline:0;border-color:var(--acc)}
+fieldset{border:2px dotted var(--line);border-radius:16px;margin:8px 0}legend{font-size:14px;color:var(--mut)}
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}
 .chk{display:inline-flex;align-items:center;gap:4px;margin:2px 12px 2px 0;color:var(--ink)}.chk input{width:auto}
-button{font:inherit}.pri,.ghost,.danger{padding:10px 14px;border-radius:6px;border:1px solid var(--acc);margin-top:8px}
-.pri{background:var(--acc);color:#fff}.ghost{background:#fff;color:var(--acc)}.danger{background:#fff;color:var(--warn);border-color:var(--warn)}
+button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;border:2px solid var(--acc);margin-top:8px;font-weight:700}
+.pri{background:var(--acc2);color:#fff;border-color:var(--acc2);box-shadow:0 3px 0 #E0507F}.ghost{background:#fff;color:var(--acc2)}.danger{background:#fff;color:var(--warn);border-color:var(--warn)}
 .srow{display:grid;grid-template-columns:auto 1fr 84px 76px;gap:4px;margin-bottom:6px}.srow input[type=checkbox]{width:auto}
-.rb{display:flex;align-items:center;gap:8px;margin:6px 0}.rb b{width:56px;font-weight:400}.rb div{flex:1;height:14px;background:#E4E8EE;border-radius:3px}.rb i{display:block;height:100%;background:var(--acc);border-radius:3px}.rb span{width:76px;text-align:right;font-variant-numeric:tabular-nums}
-.pos{color:var(--acc)}.neg{color:var(--warn)}
+.rb{display:flex;align-items:center;gap:8px;margin:8px 0}.rb b{width:56px;font-weight:500}.rb div{flex:1;height:16px;background:#FFEEF4;border-radius:8px}.rb i{display:block;height:100%;border-radius:8px}.rb span{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--warn)}
 </style></head><body>
 <header id="hd"></header><main id="mn"></main>
 <nav id="nv" hidden>
-<button data-t="list" onclick="go('list')">明細</button><button data-t="stats" onclick="go('stats')">統計</button>
-<button data-t="settle" onclick="go('settle')">結算</button><button data-t="set" onclick="go('set')">設定</button></nav>
+<button data-t="list" onclick="go('list')"><span>🧾</span>明細</button><button data-t="stats" onclick="go('stats')"><span>🍰</span>統計</button>
+<button data-t="settle" onclick="go('settle')"><span>💰</span>結算</button><button data-t="set" onclick="go('set')"><span>🎀</span>設定</button></nav>
 <button id="fab" hidden onclick="itemForm()" aria-label="新增花費">＋</button>
 <dialog id="dlg"></dialog>
 <input type="file" id="fi" accept="image/*" hidden>
 <script>
-const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','其他'];
+const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','其他'],EM={餐飲:'🍜',交通:'🚃',住宿:'🏨',購物:'🛍️',娛樂:'🎡',其他:'🌟'},PAL=['#FF8FB1','#8EE3C0','#FFD66B','#B9A6F5','#8CCBFF','#FFB38A'];
 // 資料全存 localStorage：{trips:[{id,name,cur,rate,budget,members,items}],cur}
 let db=JSON.parse(localStorage.getItem('tl')||'null')||{trips:[],cur:null},tab='list',n=0;
 const save=()=>localStorage.setItem('tl',JSON.stringify(db)),trip=()=>db.trips.find(t=>t.id===db.cur);
@@ -48,13 +49,13 @@ const opts=(a,s)=>a.map(x=>`<option ${x===s?'selected':''}>${esc(x)}</option>`).
 const open=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},shut=()=>$('#dlg').close();
 const go=t=>{tab=t;render()};
 function render(){const t=trip();$('#nv').hidden=$('#fab').hidden=!t;
- $('#hd').innerHTML=t?hdr(t):'<b>旅費帳</b>';
+ $('#hd').innerHTML=t?hdr(t):'🌸 旅費帳';
  $('#mn').innerHTML=t?{list:vList,stats:vStats,settle:vSettle,set:vSet}[tab](t):'<div class=card><p>先建立一趟旅程：設定外幣、匯率與同行人員。</p><button class=pri onclick="tripForm()">建立旅程</button></div>';
  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
 function hdr(t){const s=sum(t),p=t.budget?s/t.budget:0;
- return `<b>${esc(t.name)}</b><div>NT$ ${fmt(s)}${t.budget?` / ${fmt(t.budget)}`:''}</div>${t.budget?`<div class="bar ${p>1?'over':''}"><i style="width:${Math.min(p,1)*100}%"></i></div>`:''}`}
+ return `<div>🌸 ${esc(t.name)}</div><div class=big>NT$ ${fmt(s)}${t.budget?` / ${fmt(t.budget)}`:''}</div>${t.budget?`<div class="bar ${p>1?'over':''}"><i style="width:${Math.min(p,1)*100}%"></i></div>`:''}`}
 // ---- 明細 ----
-const vList=t=>t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${esc(i.name)}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳。</div>';
+const vList=t=>t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${EM[i.cat]||'🌟'} ${esc(i.name)}${i.orig?` <small>${esc(i.orig)}</small>`:''}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳 ✨</div>';
 const who=(t,p,s)=>`<label>付款人<select name=payer>${opts(t.members,p)}</select></label><fieldset><legend>分攤者</legend>${t.members.map(m=>`<label class=chk><input type=checkbox name=split value="${esc(m)}" ${s.includes(m)?'checked':''}>${esc(m)}</label>`).join('')}</fieldset>`;
 const curSel=(t,c)=>`<select name=cur><option value=F ${c==='F'?'selected':''}>${t.cur}</option><option value=TWD ${c==='TWD'?'selected':''}>TWD</option></select>`;
 function itemForm(id){const t=trip(),i=t.items.find(x=>x.id===id)||{date:today(),name:'',amt:'',cur:'F',cat:'餐飲',payer:t.members[0],split:[...t.members]};
@@ -68,12 +69,12 @@ ${id?'':'<button type=button class=ghost onclick="$(\'#fi\').click()">📷 拍�
 function saveItem(e,id){e.preventDefault();const f=new FormData(e.target),t=trip(),split=f.getAll('split');
  if(!split.length)return alert('請至少選一位分攤者');
  const o={id:id||uid(),date:f.get('date'),name:f.get('name'),amt:+f.get('amt'),cur:f.get('cur'),cat:f.get('cat'),payer:f.get('payer'),split},k=t.items.findIndex(x=>x.id===id);
- k>=0?t.items[k]=o:t.items.push(o);save();shut();render()}
+ if(k>=0){o.orig=t.items[k].orig;t.items[k]=o}else t.items.push(o);save();shut();render()}
 function delItem(id){if(!confirm('刪除這筆花費？'))return;const t=trip();t.items=t.items.filter(x=>x.id!==id);save();shut();render()}
 // ---- 拍照掃描：縮圖後直接呼叫 Gemini（Key 存在本機 localStorage，不進備份檔）----
 const PROMPT=`這是一張旅遊消費明細單/收據（可能是中文、英文或日文）。請只回傳 JSON：
-{"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|其他"}]}
-規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項；品名保留原文不翻譯。`;
+{"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","zh":"繁體中文翻譯","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|其他"}]}
+規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項；name 保留原文；zh 為繁體中文翻譯（店名、品牌等專有名詞可音譯或保留；原文已是中文則與 name 相同）。`;
 async function ocr(blob){const key=localStorage.getItem('tl_key');if(!key)throw Error('請先到「設定」貼上 Gemini API Key');
  const model=localStorage.getItem('tl_model')||'gemini-3.5-flash-lite';
  const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
@@ -92,15 +93,15 @@ function scanForm(d){const t=trip(),its=d.items||[],c=d.currency==='TWD'?'TWD':'
  if(!its.length)return open('<p>沒有辨識到品項，請重拍（對焦、光線充足）。</p><button class=ghost onclick="shut()">關閉</button>');
  open(`<form onsubmit="importScan(event)"><h3>確認辨識結果</h3>
 <div class=row><label>日期<input type=date name=date value="${/^\d{4}-\d\d-\d\d$/.test(d.date||'')?d.date:today()}"></label><label>幣別${curSel(t,c)}</label></div>
-${its.map((x,k)=>`<div class=srow><input type=checkbox name=ok value=${k} checked><input name=n${k} value="${esc(x.name||'')}"><input name=a${k} type=number step=any value="${+x.amount||0}"><select name=c${k}>${opts(CATS,CATS.includes(x.category)?x.category:'其他')}</select></div>`).join('')}
+${its.map((x,k)=>`<div class=srow><input type=checkbox name=ok value=${k} checked><input name=n${k} value="${esc(x.zh||x.name||'')}"><input type=hidden name=o${k} value="${esc(x.name||'')}"><input name=a${k} type=number step=any value="${+x.amount||0}"><select name=c${k}>${opts(CATS,CATS.includes(x.category)?x.category:'其他')}</select></div>`).join('')}
 ${who(t,t.members[0],t.members)}<small>以上分帳設定會套用到全部勾選項目，匯入後可逐筆修改。</small>
 <div class=row><button class=pri>匯入勾選項目</button><button type=button class=ghost onclick="shut()">取消</button></div></form>`)}
 function importScan(e){e.preventDefault();const f=new FormData(e.target),t=trip(),split=f.getAll('split');
  if(!split.length)return alert('請至少選一位分攤者');
- f.getAll('ok').forEach(k=>t.items.push({id:uid(),date:f.get('date'),name:f.get('n'+k),amt:+f.get('a'+k)||0,cur:f.get('cur'),cat:f.get('c'+k),payer:f.get('payer'),split}));
+ f.getAll('ok').forEach(k=>t.items.push({id:uid(),date:f.get('date'),name:f.get('n'+k),orig:f.get('o'+k)!==f.get('n'+k)?f.get('o'+k):'',amt:+f.get('a'+k)||0,cur:f.get('cur'),cat:f.get('c'+k),payer:f.get('payer'),split}));
  save();shut();tab='list';render()}
 // ---- 統計 ----
-function bars(o,tot,keep){let e=Object.entries(o);if(!keep)e.sort((a,b)=>b[1]-a[1]);return e.map(([k,v])=>`<div class=rb><b>${esc(k)}</b><div><i style="width:${v/tot*100}%"></i></div><span>${fmt(v)}</span></div>`).join('')}
+function bars(o,tot,keep){let e=Object.entries(o);if(!keep)e.sort((a,b)=>b[1]-a[1]);return e.map(([k,v],x)=>`<div class=rb><b>${esc(k)}</b><div><i style="width:${v/tot*100}%;background:${PAL[x%6]}"></i></div><span>${fmt(v)}</span></div>`).join('')}
 function vStats(t){const c={},d={};t.items.forEach(i=>{const v=twd(t,i),k=i.date.slice(5);c[i.cat]=(c[i.cat]||0)+v;d[k]=(d[k]||0)+v});
  const s=sum(t),days=Object.fromEntries(Object.entries(d).sort());
  return `${t.budget?`<div class=card><h4>預算</h4>剩餘 <b class="${s>t.budget?'neg':'pos'}">NT$ ${fmt(t.budget-s)}</b></div>`:''}<div class=card><h4>分類占比（NT$）</h4>${bars(c,s||1)||'<small>尚無資料</small>'}</div><div class=card><h4>每日花費（NT$）</h4>${bars(days,Math.max(...Object.values(d),1),1)||'<small>尚無資料</small>'}</div>`}
