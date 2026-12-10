@@ -4,19 +4,22 @@
 <meta name="theme-color" content="#FF8FB1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon.svg"><title>旅費帳</title>
 <style>
-:root{--bg:#FFF5F8;--ink:#5B4A52;--mut:#9C8790;--acc:#FF8FB1;--acc2:#FF6F9C;--mint:#8EE3C0;--line:#FFD6E3;--warn:#FF6B6B;--pos:#2FA67C}
+:root{--bg:#FFF5F8;--ink:#5B4A52;--mut:#9C8790;--acc:#FF8FB1;--acc2:#FF6F9C;--line:#FFD6E3;--dot:#FFE0EB;--soft:#FFE3EC;--sh:#E0507F;--hs:#FFC2D6;--bar:#8EE3C0;--warn:#FF6B6B;--pos:#2FA67C}
+[data-theme=mint]{--bg:#F2FBF7;--ink:#44564E;--mut:#84968D;--acc:#5CC79B;--acc2:#3FBF8C;--line:#CDEFE0;--dot:#DDF5EA;--soft:#E0F7EC;--sh:#2A9A6E;--hs:#A9E6CC;--bar:#FFE08A}
+[data-theme=sky]{--bg:#F2F8FF;--ink:#46546A;--mut:#8794A8;--acc:#7DB9F2;--acc2:#4F9BE8;--line:#D3E6FA;--dot:#E1EEFC;--soft:#E3F0FD;--sh:#3478C2;--hs:#B5D5F6;--bar:#FFD6A0}
+[data-theme=lav]{--bg:#F8F4FF;--ink:#54496B;--mut:#958BA8;--acc:#B7A0F0;--acc2:#9C7EE6;--line:#E3D9FA;--dot:#EDE5FC;--soft:#EEE6FD;--sh:#7A5BC4;--hs:#D2C4F6;--bar:#FFD3E0}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;color:var(--ink);font:16px/1.55 "Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg) radial-gradient(#FFE0EB 2px,transparent 2.5px) 0 0/22px 22px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-header{background:var(--acc);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 28px 28px;box-shadow:0 5px 0 #FFC2D6;font-weight:700}
+body{margin:0;color:var(--ink);font:16px/1.55 "Zen Maru Gothic","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg) radial-gradient(var(--dot) 2px,transparent 2.5px) 0 0/22px 22px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:var(--acc);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 28px 28px;box-shadow:0 5px 0 var(--hs);font-weight:700}
 .big{font-size:26px;font-variant-numeric:tabular-nums}
-.bar{height:14px;background:#ffffff99;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}.bar.over i{background:#FFE066}
+.bar{height:14px;background:#ffffff99;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--bar);border-radius:9px}.bar.over i{background:#FFE066}
 main{padding:14px;max-width:640px;margin:auto}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}.card h4{margin:0 0 6px}
 .it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:2px dotted var(--line)}.it:last-child{border:0}
 small{color:var(--mut)}.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:12px;right:12px;display:flex;background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 4px 0 var(--line);padding:4px}
-nav button{flex:1;padding:6px 0;border:0;background:none;border-radius:22px;font:inherit;font-size:12px;color:var(--mut);line-height:1.2}nav button span{display:block;font-size:20px}nav .on{background:#FFE3EC;color:var(--acc2);font-weight:700}
-#fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:var(--acc2);color:#fff;font-size:30px;box-shadow:0 5px 0 #E0507F}
+nav button{flex:1;padding:6px 0;border:0;background:none;border-radius:22px;font:inherit;font-size:12px;color:var(--mut);line-height:1.2}nav button span{display:block;font-size:20px}nav .on{background:var(--soft);color:var(--acc2);font-weight:700}
+#fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:var(--acc2);color:#fff;font-size:30px;box-shadow:0 5px 0 var(--sh)}
 dialog{border:3px solid var(--line);border-radius:26px;padding:18px;width:min(92vw,520px);max-height:90vh;color:var(--ink)}dialog::backdrop{background:#5B4A5266}
 label{display:block;margin:8px 0;font-size:14px;color:var(--mut)}
 input,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);background:#fff}input:focus,select:focus{outline:0;border-color:var(--acc)}
@@ -24,9 +27,10 @@ fieldset{border:2px dotted var(--line);border-radius:16px;margin:8px 0}legend{fo
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}
 .chk{display:inline-flex;align-items:center;gap:4px;margin:2px 12px 2px 0;color:var(--ink)}.chk input{width:auto}
 button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;border:2px solid var(--acc);margin-top:8px;font-weight:700}
-.pri{background:var(--acc2);color:#fff;border-color:var(--acc2);box-shadow:0 3px 0 #E0507F}.ghost{background:#fff;color:var(--acc2)}.danger{background:#fff;color:var(--warn);border-color:var(--warn)}
+.pri{background:var(--acc2);color:#fff;border-color:var(--acc2);box-shadow:0 3px 0 var(--sh)}.ghost{background:#fff;color:var(--acc2)}.danger{background:#fff;color:var(--warn);border-color:var(--warn)}
 .srow{display:grid;grid-template-columns:auto 1fr 84px 76px;gap:4px;margin-bottom:6px}.srow input[type=checkbox]{width:auto}
-.rb{display:flex;align-items:center;gap:8px;margin:8px 0}.rb b{width:56px;font-weight:500}.rb div{flex:1;height:16px;background:#FFEEF4;border-radius:8px}.rb i{display:block;height:100%;border-radius:8px}.rb span{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.rb{display:flex;align-items:center;gap:8px;margin:8px 0}.rb b{width:56px;font-weight:500}.rb div{flex:1;height:16px;background:var(--soft);border-radius:8px}.rb i{display:block;height:100%;border-radius:8px}.rb span{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:8px}.swb{flex:1;border:3px solid #fff;border-radius:18px;padding:10px 0;color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--line)}.swb.on{box-shadow:0 0 0 3px var(--ink)}.swb small{display:block;color:#fff}
 .pos{color:var(--pos)}.neg{color:var(--warn)}
 </style></head><body>
 <header id="hd"></header><main id="mn"></main>
@@ -37,7 +41,7 @@ button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;bo
 <dialog id="dlg"></dialog>
 <input type="file" id="fi" accept="image/*" hidden>
 <script>
-const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','其他'],EM={餐飲:'🍜',交通:'🚃',住宿:'🏨',購物:'🛍️',娛樂:'🎡',其他:'🌟'},PAL=['#FF8FB1','#8EE3C0','#FFD66B','#B9A6F5','#8CCBFF','#FFB38A'];
+const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','其他'],EM={餐飲:'🍜',交通:'🚃',住宿:'🏨',購物:'🛍️',娛樂:'🎡',其他:'🌟'},PAL=['var(--acc)','var(--bar)','#FFB38A','#B9A6F5','#8CCBFF','#9BE0B5'];
 // 資料全存 localStorage：{trips:[{id,name,cur,rate,budget,members,items}],cur}
 let db=JSON.parse(localStorage.getItem('tl')||'null')||{trips:[],cur:null},tab='list',n=0;
 const save=()=>localStorage.setItem('tl',JSON.stringify(db)),trip=()=>db.trips.find(t=>t.id===db.cur);
@@ -55,7 +59,7 @@ function render(){const t=trip();$('#nv').hidden=$('#fab').hidden=!t;
 function hdr(t){const s=sum(t),p=t.budget?s/t.budget:0;
  return `<div>🌸 ${esc(t.name)}</div><div class=big>NT$ ${fmt(s)}${t.budget?` / ${fmt(t.budget)}`:''}</div>${t.budget?`<div class="bar ${p>1?'over':''}"><i style="width:${Math.min(p,1)*100}%"></i></div>`:''}`}
 // ---- 明細 ----
-const vList=t=>t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${EM[i.cat]||'🌟'} ${esc(i.name)}${i.orig?` <small>${esc(i.orig)}</small>`:''}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳 ✨</div>';
+const vList=t=>t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${EM[i.cat]||'🌟'} ${esc(i.name)}${i.orig?`<br><small>${esc(i.orig)}</small>`:''}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳 ✨</div>';
 const who=(t,p,s)=>`<label>付款人<select name=payer>${opts(t.members,p)}</select></label><fieldset><legend>分攤者</legend>${t.members.map(m=>`<label class=chk><input type=checkbox name=split value="${esc(m)}" ${s.includes(m)?'checked':''}>${esc(m)}</label>`).join('')}</fieldset>`;
 const curSel=(t,c)=>`<select name=cur><option value=F ${c==='F'?'selected':''}>${t.cur}</option><option value=TWD ${c==='TWD'?'selected':''}>TWD</option></select>`;
 function itemForm(id){const t=trip(),i=t.items.find(x=>x.id===id)||{date:today(),name:'',amt:'',cur:'F',cat:'餐飲',payer:t.members[0],split:[...t.members]};
@@ -74,7 +78,7 @@ function delItem(id){if(!confirm('刪除這筆花費？'))return;const t=trip();
 // ---- 拍照掃描：縮圖後直接呼叫 Gemini（Key 存在本機 localStorage，不進備份檔）----
 const PROMPT=`這是一張旅遊消費明細單/收據（可能是中文、英文或日文）。請只回傳 JSON：
 {"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","zh":"繁體中文翻譯","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|其他"}]}
-規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項；name 保留原文；zh 為繁體中文翻譯（店名、品牌等專有名詞可音譯或保留；原文已是中文則與 name 相同）。`;
+規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項。name 保留收據原文，但去掉開頭的單字標記（如 専、軽、※、*）；zh 一律是繁體中文翻譯，日文、英文品名都要翻成中文意思（例如 メロンパン→哈密瓜麵包、Latte→拿鐵），只有店名或品牌才可音譯；除非 name 本來就是純中文，否則 zh 不可與 name 相同。`;
 async function ocr(blob){const key=localStorage.getItem('tl_key');if(!key)throw Error('請先到「設定」貼上 Gemini API Key');
  const model=localStorage.getItem('tl_model')||'gemini-3.5-flash-lite';
  const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
@@ -113,20 +117,23 @@ const vSettle=t=>`<div class=card><h4>結算（NT$）</h4>${bal(t).map(x=>`<div 
 function share(){const t=trip(),x=`【${t.name} 結算】\n總花費 NT$ ${fmt(sum(t))}\n`+bal(t).map(r=>`${r.m}：${r.net>=0?'應收':'應付'} ${fmt(Math.abs(r.net))}`).join('\n');
  navigator.share?navigator.share({text:x}).catch(()=>{}):navigator.clipboard.writeText(x).then(()=>alert('已複製，可貼到 LINE'))}
 // ---- 設定／旅程／備份 ----
-const vSet=t=>`<div class=card><h4>旅程</h4><p>${esc(t.name)}・${t.cur}・1 ${t.cur} = ${t.rate} TWD<br><small>成員：${t.members.map(esc).join('、')}</small></p><button class=ghost onclick="tripForm(1)">修改匯率／預算</button> <button class=ghost onclick="tripForm()">新增旅程</button>${db.trips.length>1?`<label>切換旅程<select onchange="db.cur=this.value;save();render()">${db.trips.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<br><button class=danger onclick="delTrip()">刪除此旅程</button></div><div class=card><h4>Gemini 設定</h4><label>API Key（只存在這支手機）<input type=password value="${esc(localStorage.getItem('tl_key')||'')}" onchange="localStorage.setItem('tl_key',this.value.trim())"></label><label>模型<input value="${esc(localStorage.getItem('tl_model')||'gemini-3.5-flash-lite')}" onchange="localStorage.setItem('tl_model',this.value.trim())"></label></div><div class=card><h4>備份（資料只存在這支手機）</h4><button class=ghost onclick="backup()">匯出 JSON</button><label>還原備份<input type=file accept=.json onchange="restore(this)"></label></div>`;
+const vSet=t=>`<div class=card><h4>主題色</h4><div class=sw>${Object.entries(THEMES).map(([k,v])=>`<button class="swb ${document.documentElement.dataset.theme===k?'on':''}" style="background:${v[2]}" onclick="setTheme('${k}')">${v[0]}<small>${v[1]}</small></button>`).join('')}</div></div><div class=card><h4>旅程</h4><p>${esc(t.name)}・${t.cur}・1 ${t.cur} = ${t.rate} TWD<br><small>成員：${t.members.map(esc).join('、')}</small></p><button class=ghost onclick="tripForm(1)">修改匯率／預算</button> <button class=ghost onclick="tripForm()">新增旅程</button>${db.trips.length>1?`<label>切換旅程<select onchange="db.cur=this.value;save();render()">${db.trips.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<br><button class=danger onclick="delTrip()">刪除此旅程</button></div><div class=card><h4>Gemini 設定</h4><label>API Key（只存在這支手機）<input type=password value="${esc(localStorage.getItem('tl_key')||'')}" onchange="localStorage.setItem('tl_key',this.value.trim())"></label><label>模型<input value="${esc(localStorage.getItem('tl_model')||'gemini-3.5-flash-lite')}" onchange="localStorage.setItem('tl_model',this.value.trim())"></label></div><div class=card><h4>備份（資料只存在這支手機）</h4><button class=ghost onclick="backup()">匯出 JSON</button><label>還原備份<input type=file accept=.json onchange="restore(this)"></label></div>`;
 function tripForm(edit){const t=edit?trip():{name:'',rate:'',budget:'',members:[]};
  open(`<form onsubmit="saveTrip(event,${edit?1:0})"><h3>${edit?'修改':'新增'}旅程</h3>
 <label>名稱<input name=name value="${esc(t.name)}" required></label>
-${edit?'':'<label>外幣代碼（如 JPY、USD、KRW）<input name=cur required maxlength=3 style="text-transform:uppercase"></label><label>同行人員（逗號分隔）<input name=members placeholder="小明,小華,小美" required></label>'}
+<label>外幣代碼（如 JPY、USD、KRW）<input name=cur value="${esc(t.cur||'')}" required maxlength=3 style="text-transform:uppercase"></label>${edit?'':'<label>同行人員（逗號分隔）<input name=members placeholder="小明,小華,小美" required></label>'}
 <div class=row><label>匯率（1 外幣＝? 台幣）<input name=rate type=number step=any value="${t.rate}" required></label><label>總預算（台幣）<input name=budget type=number value="${t.budget||''}"></label></div>
 <div class=row><button class=pri>儲存</button><button type=button class=ghost onclick="shut()">取消</button></div></form>`)}
 function saveTrip(e,edit){e.preventDefault();const f=new FormData(e.target);
- if(edit)Object.assign(trip(),{name:f.get('name'),rate:+f.get('rate'),budget:+f.get('budget')||0});
+ if(edit)Object.assign(trip(),{name:f.get('name'),cur:f.get('cur').toUpperCase(),rate:+f.get('rate'),budget:+f.get('budget')||0});
  else{const t={id:uid(),name:f.get('name'),cur:f.get('cur').toUpperCase(),rate:+f.get('rate'),budget:+f.get('budget')||0,members:[...new Set(f.get('members').split(/[,，、\s]+/).filter(Boolean))],items:[]};db.trips.push(t);db.cur=t.id}
  save();shut();tab='list';render()}
 function delTrip(){if(!confirm('刪除此旅程與所有花費？'))return;db.trips=db.trips.filter(x=>x.id!==db.cur);db.cur=db.trips[0]?.id||null;save();tab='list';render()}
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`travel-ledger-${today()}.json`;a.click()}
 function restore(el){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.trips))throw 0;if(!confirm('將覆蓋目前所有資料，確定還原？'))return;db=d;save();tab='list';render()}catch{alert('檔案格式不正確')}};r.readAsText(el.files[0])}
+const THEMES={pink:['🌸','櫻花粉','#FF8FB1'],mint:['🍃','薄荷綠','#5CC79B'],sky:['☁️','天空藍','#7DB9F2'],lav:['🔮','薰衣草','#B7A0F0']};
+function setTheme(k){if(!THEMES[k])k='pink';document.documentElement.dataset.theme=k;localStorage.setItem('tl_theme',k);document.querySelector('meta[name=theme-color]').content=THEMES[k][2];if(tab==='set')render()}
+setTheme(localStorage.getItem('tl_theme')||'pink');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 render();
 </script></body></html>
