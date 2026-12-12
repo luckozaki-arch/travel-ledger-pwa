@@ -31,6 +31,8 @@ button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;bo
 .srow{display:grid;grid-template-columns:auto 1fr 84px 76px;gap:4px;margin-bottom:6px}.srow input[type=checkbox]{width:auto}
 .rb{display:flex;align-items:center;gap:8px;margin:8px 0}.rb b{width:56px;font-weight:500}.rb div{flex:1;height:16px;background:var(--soft);border-radius:8px}.rb i{display:block;height:100%;border-radius:8px}.rb span{width:76px;text-align:right;font-variant-numeric:tabular-nums}
 .sw{display:flex;gap:8px}.swb{flex:1;border:3px solid #fff;border-radius:18px;padding:10px 0;color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--line)}.swb.on{box-shadow:0 0 0 3px var(--ink)}.swb small{display:block;color:#fff}
+.q{display:flex;gap:6px;align-items:center;position:sticky;top:8px;z-index:5;padding:8px}.q input{flex:1;min-width:0}.q button{margin:0;padding:10px 14px}
+#ts{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) scale(.9);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90vw}#ts.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#ts button{margin-left:8px;border:0;background:#fff;color:var(--acc2);border-radius:999px;padding:2px 12px;font-weight:700}
 .pos{color:var(--pos)}.neg{color:var(--warn)}
 </style></head><body>
 <header id="hd"></header><main id="mn"></main>
@@ -59,7 +61,7 @@ function render(){const t=trip();$('#nv').hidden=$('#fab').hidden=!t;
 function hdr(t){const s=sum(t),p=t.budget?s/t.budget:0;
  return `<div>🌸 ${esc(t.name)}</div><div class=big>NT$ ${fmt(s)}${t.budget?` / ${fmt(t.budget)}`:''}</div>${t.budget?`<div class="bar ${p>1?'over':''}"><i style="width:${Math.min(p,1)*100}%"></i></div>`:''}`}
 // ---- 明細 ----
-const vList=t=>t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${EM[i.cat]||'🌟'} ${esc(i.name)}${i.orig?`<br><small>${esc(i.orig)}</small>`:''}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳 ✨</div>';
+const vList=t=>qbar()+(t.items.length?`<div class=card>${[...t.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class=it onclick="itemForm('${i.id}')"><div>${EM[i.cat]||'🌟'} ${esc(i.name)}${i.orig?`<br><small>${esc(i.orig)}</small>`:''}<br><small>${i.date.slice(5)} ${i.cat}・${esc(i.payer)}付・${i.split.length===t.members.length?'全員':i.split.map(esc).join('、')}分攤</small></div><div class=amt>${i.cur==='TWD'?'':fmt2(i.amt)+' '+t.cur+'<br>'}<small>NT$ ${fmt(twd(t,i))}</small></div></div>`).join('')}</div>`:'<div class=card>還沒有花費，點右下角＋開始記帳 ✨</div>');
 const who=(t,p,s)=>`<label>付款人<select name=payer>${opts(t.members,p)}</select></label><fieldset><legend>分攤者</legend>${t.members.map(m=>`<label class=chk><input type=checkbox name=split value="${esc(m)}" ${s.includes(m)?'checked':''}>${esc(m)}</label>`).join('')}</fieldset>`;
 const curSel=(t,c)=>`<select name=cur><option value=F ${c==='F'?'selected':''}>${t.cur}</option><option value=TWD ${c==='TWD'?'selected':''}>TWD</option></select>`;
 function itemForm(id){const t=trip(),i=t.items.find(x=>x.id===id)||{date:today(),name:'',amt:'',cur:'F',cat:'餐飲',payer:t.members[0],split:[...t.members]};
@@ -79,14 +81,33 @@ function delItem(id){if(!confirm('刪除這筆花費？'))return;const t=trip();
 const PROMPT=`這是一張旅遊消費明細單/收據（可能是中文、英文或日文）。請只回傳 JSON：
 {"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","zh":"繁體中文翻譯","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|其他"}]}
 規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項。name 保留收據原文，但去掉開頭的單字標記（如 専、軽、※、*）；zh 一律是繁體中文翻譯，日文、英文品名都要翻成中文意思（例如 メロンパン→哈密瓜麵包、Latte→拿鐵），只有店名或品牌才可音譯；除非 name 本來就是純中文，否則 zh 不可與 name 相同。`;
-async function ocr(blob){const key=localStorage.getItem('tl_key');if(!key)throw Error('請先到「設定」貼上 Gemini API Key');
+async function gem(parts){const key=localStorage.getItem('tl_key');if(!key)throw Error('請先到「設定」貼上 Gemini API Key');
  const model=localStorage.getItem('tl_model')||'gemini-3.5-flash-lite';
- const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-  body:JSON.stringify({contents:[{parts:[{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],generationConfig:{responseMimeType:'application/json',temperature:0}})})}
- catch{throw Error('連不上網路，掃描需要網路（手動記帳可離線）')}
+  body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',temperature:0}})})}
+ catch{throw Error('連不上網路，AI 功能需要網路（手動記帳可離線）')}
  if(!r.ok)throw Error(`Gemini 錯誤 ${r.status}，請檢查 Key、模型名稱與額度`);
- try{return JSON.parse((await r.json()).candidates[0].content.parts[0].text)}catch{throw Error('辨識結果無法解析，請重拍')}}
+ try{return JSON.parse((await r.json()).candidates[0].content.parts[0].text)}catch{throw Error('AI 回傳無法解析，請換個說法或重試')}}
+async function ocr(blob){const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
+ return gem([{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:b64}}])}
+// ---- 一句話記帳：自然語言 → 一或多筆花費，直接入帳，可「復原」----
+const qPrompt=t=>`你是旅遊記帳助手。旅程「${t.name}」，外幣 ${t.cur}，成員：${t.members.join('、')}，今天 ${today()}。
+把使用者的一句話拆成一或多筆花費，只回傳 JSON 陣列：
+[{"name":"品項（繁體中文）","amount":數字,"cur":"F 或 TWD","cat":"餐飲|交通|住宿|購物|娛樂|其他","payer":"成員名","split":["成員名"],"date":"YYYY-MM-DD"}]
+規則：沒說幣別→F（外幣 ${t.cur}）；明說台幣、NT、新台幣→TWD；「我」=${t.members[0]}；沒說付款人→${t.members[0]}；沒說分攤→全員；「各付各的」→split 只含付款人；「A跟B分」→split 為 A、B；昨天、前天換算成日期；payer、split 必須是成員名單內的名字。`;
+const qbar=()=>`<div class="card q"><input id=qi placeholder="✨ 例：午餐拉麵 1200 我付" enterkeyhint=send onkeydown="if(event.key==='Enter')quick()"><button id=mic class=ghost onclick="mic()">🎤</button><button id=qb class=pri onclick="quick()">記</button></div>`;
+async function quick(){const v=$('#qi').value.trim();if(!v)return;const t=trip(),b=$('#qb');b.disabled=true;b.textContent='…';
+ try{const d=await gem([{text:qPrompt(t)+'\n使用者輸入：'+v}]),a=Array.isArray(d)?d:(d.items||[d]),ids=[],m=t.members;
+  a.forEach(x=>{const amt=+x.amount;if(!(amt>0))return;const sp=(x.split||[]).filter(y=>m.includes(y));
+   const o={id:uid(),date:/^\d{4}-\d\d-\d\d$/.test(x.date||'')?x.date:today(),name:x.name||v,amt,cur:x.cur==='TWD'?'TWD':'F',cat:CATS.includes(x.cat)?x.cat:'其他',payer:m.includes(x.payer)?x.payer:m[0],split:sp.length?sp:[...m]};t.items.push(o);ids.push(o.id)});
+  if(!ids.length)throw Error('沒聽懂金額，請再說一次（例：午餐拉麵 1200）');
+  save();render();toast(`已記 ${ids.length} 筆`,()=>{t.items=t.items.filter(i=>!ids.includes(i.id));save();render()})}
+ catch(err){toast(err.message);const b2=$('#qb');if(b2){b2.disabled=false;b2.textContent='記'}}}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('此瀏覽器不支援語音，可用鍵盤上的麥克風');
+ const x=new R();x.lang='zh-TW';x.onstart=()=>$('#mic').textContent='🔴';x.onend=()=>{const m=$('#mic');if(m)m.textContent='🎤'};
+ x.onerror=e=>toast('語音失敗：'+e.error);x.onresult=e=>{$('#qi').value=e.results[0][0].transcript;quick()};x.start()}
+function toast(msg,undo){let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';document.body.append(e)}
+ e.innerHTML=esc(msg)+(undo?' <button onclick="undoQ()">復原</button>':'');e.className='on';window.undoQ=()=>{undo();e.className=''};clearTimeout(e.t);e.t=setTimeout(()=>e.className='',7000)}
 async function shrink(file){const b=await createImageBitmap(file),r=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
  c.width=b.width*r;c.height=b.height*r;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}
 $('#fi').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
