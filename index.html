@@ -39,7 +39,7 @@ button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;bo
 <header id="hd"></header><main id="mn"></main>
 <nav id="nv" hidden>
 <button data-t="list" onclick="go('list')"><span>🧾</span>明細</button><button data-t="stats" onclick="go('stats')"><span>🍰</span>統計</button>
-<button data-t="settle" onclick="go('settle')"><span>💰</span>結算</button><button data-t="set" onclick="go('set')"><span>🎀</span>設定</button></nav>
+<button data-t="settle" onclick="go('settle')"><span>💰</span>結算</button><button data-t="memo" onclick="go('memo')"><span>📖</span>回憶錄</button><button data-t="set" onclick="go('set')"><span>🎀</span>設定</button></nav>
 <button id="fab" hidden onclick="itemForm()" aria-label="新增花費">＋</button>
 <dialog id="dlg"></dialog>
 <input type="file" id="fi" accept="image/*" hidden>
@@ -54,10 +54,10 @@ const fmt=v=>Math.round(v).toLocaleString(),fmt2=v=>v.toLocaleString(undefined,{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const opts=(a,s)=>a.map(x=>`<option ${x===s?'selected':''}>${esc(x)}</option>`).join('');
 const open=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},shut=()=>$('#dlg').close();
-const go=t=>{tab=t;if(t==='settle')sid=null;render()};
+const go=t=>{tab=t;if(t==='memo')sid=null;render()};
 function render(){const t=trip();$('#nv').hidden=$('#fab').hidden=!t;
  $('#hd').innerHTML=t?hdr(t):'🌸 旅費帳';
- $('#mn').innerHTML=t?{list:vList,stats:vStats,settle:vSettle,set:vSet}[tab](t):'<div class=card><p>先建立一趟旅程：設定外幣、匯率與同行人員。</p><button class=pri onclick="tripForm()">建立旅程</button></div>';
+ $('#mn').innerHTML=t?{list:vList,stats:vStats,settle:vSettle,memo:vMemo,set:vSet}[tab](t):'<div class=card><p>先建立一趟旅程：設定外幣、匯率與同行人員。</p><button class=pri onclick="tripForm()">建立旅程</button></div>';
  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
 const ymd=d=>d.replace(/-/g,'');
 // 標題：德國7天6夜行 20260101～0107（舊旅程沒填國家/日期時沿用原名稱）
@@ -144,9 +144,10 @@ let sid=null;
 const rows=(o,tot,ic)=>Object.entries(o).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v],x)=>`<div class=rb><b style="width:64px">${ic?ic[k]||'':''}${esc(k)}</b><div><i style="width:${v/tot*100}%;background:${PAL[x%6]}"></i></div><span style="width:104px">${fmt(v)}・${Math.round(v/tot*100)}%</span></div>`).join('')||'<small>尚無資料</small>';
 const settleCard=t=>`<div class=card><h4>結算（NT$）</h4>${bal(t).map(x=>`<div class=it><div>${esc(x.m)}<br><small>已付 ${fmt(x.paid)}・應攤 ${fmt(x.own)}</small></div><div class="amt ${x.net>=0?'pos':'neg'}">${x.net>=0?'應收':'應付'} ${fmt(Math.abs(x.net))}</div></div>`).join('')}</div>`;
 function vDetail(t){const tot=sum(t)||1,c={},p={};t.items.forEach(i=>{const v=twd(t,i);c[i.cat]=(c[i.cat]||0)+v;p[i.payer]=(p[i.payer]||0)+v});
- return `<button class=ghost onclick="sid=null;render()">← 旅程列表</button><div class=card><h4>${esc(ttl(t))}</h4><div class=big style="color:var(--acc2)">NT$ ${fmt(sum(t))}</div><small>${t.items.length} 筆・${t.members.length} 人</small></div><div class=card><h4>分類總計</h4>${rows(c,tot,EM)}</div><div class=card><h4>人員實際付款</h4>${rows(p,tot)}</div>${settleCard(t)}<button class=pri onclick="share('${t.id}')">分享結算（LINE 文字）</button><p><small>要截圖分享，直接對結算卡片截圖即可。</small></p>`}
-const vSettle=()=>{const t=db.trips.find(x=>x.id===sid);if(t)return vDetail(t);
- return [...db.trips].sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(t=>`<div class="card tc" onclick="sid='${t.id}';render()"><h4>${esc(ttl(t))}</h4><div class=it><span>NT$ ${fmt(sum(t))}</span><small>${t.items.length} 筆・${t.members.length} 人 ›</small></div></div>`).join('')+'<p><small>點旅程可看分類總計、人員付款比例與結算。</small></p>'};
+ return `<button class=ghost onclick="sid=null;render()">← 旅程列表</button><div class=card><h4>${esc(ttl(t))}</h4><div class=big style="color:var(--acc2)">NT$ ${fmt(sum(t))}</div><small>${t.items.length} 筆・${t.members.length} 人</small></div><div class=card><h4>分類總計</h4>${rows(c,tot,EM)}</div><div class=card><h4>人員實際付款</h4>${rows(p,tot)}</div>`}
+const vSettle=t=>settleCard(t)+`<button class=pri onclick="share('${t.id}')">分享結算（LINE 文字）</button><p><small>要截圖分享，直接對上方結算卡片截圖即可。</small></p>`;
+const vMemo=()=>{const t=db.trips.find(x=>x.id===sid);if(t)return vDetail(t);
+ return [...db.trips].sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(t=>`<div class="card tc" onclick="sid='${t.id}';render()"><h4>${esc(ttl(t))}</h4><div class=it><span>NT$ ${fmt(sum(t))}</span><small>${t.items.length} 筆・${t.members.length} 人 ›</small></div></div>`).join('')+'<p><small>點旅程可看分類總計與人員付款比例。</small></p>'};
 function share(id){const t=db.trips.find(y=>y.id===id)||trip(),x=`【${ttl(t)} 結算】\n總花費 NT$ ${fmt(sum(t))}\n`+bal(t).map(r=>`${r.m}：${r.net>=0?'應收':'應付'} ${fmt(Math.abs(r.net))}`).join('\n');
  navigator.share?navigator.share({text:x}).catch(()=>{}):navigator.clipboard.writeText(x).then(()=>alert('已複製，可貼到 LINE'))}
 // ---- 設定／旅程／備份 ----
