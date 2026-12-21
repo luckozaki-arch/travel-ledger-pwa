@@ -44,7 +44,7 @@ button{font:inherit}.pri,.ghost,.danger{padding:10px 16px;border-radius:999px;bo
 <dialog id="dlg"></dialog>
 <input type="file" id="fi" accept="image/*" hidden>
 <script>
-const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','其他'],EM={餐飲:'🍜',交通:'🚃',住宿:'🏨',購物:'🛍️',娛樂:'🎡',其他:'🌟'},PAL=['var(--acc)','var(--bar)','#FFB38A','#B9A6F5','#8CCBFF','#9BE0B5'];
+const $=s=>document.querySelector(s),CATS=['餐飲','交通','住宿','購物','娛樂','門票','伴手禮','其他'],EM={餐飲:'🍜',交通:'🚃',住宿:'🏨',購物:'🛍️',娛樂:'🎡',門票:'🎫',伴手禮:'🎁',其他:'🌟'},PAL=['var(--acc)','var(--bar)','#FFB38A','#B9A6F5','#8CCBFF','#9BE0B5','#FFD66B','#FF9FB8'];
 // 資料全存 localStorage：{trips:[{id,name,cur,rate,budget,members,items}],cur}
 let db=JSON.parse(localStorage.getItem('tl')||'null')||{trips:[],cur:null},tab='list',n=0;
 const save=()=>localStorage.setItem('tl',JSON.stringify(db)),trip=()=>db.trips.find(t=>t.id===db.cur);
@@ -85,8 +85,8 @@ function saveItem(e,id){e.preventDefault();const f=new FormData(e.target),t=trip
 function delItem(id){if(!confirm('刪除這筆花費？'))return;const t=trip();t.items=t.items.filter(x=>x.id!==id);save();shut();render()}
 // ---- 拍照掃描：縮圖後直接呼叫 Gemini（Key 存在本機 localStorage，不進備份檔）----
 const PROMPT=`這是一張旅遊消費明細單/收據（可能是中文、英文或日文）。請只回傳 JSON：
-{"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","zh":"繁體中文翻譯","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|其他"}]}
-規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項。name 保留收據原文，但去掉開頭的單字標記（如 専、軽、※、*）；zh 一律是繁體中文翻譯，日文、英文品名都要翻成中文意思（例如 メロンパン→哈密瓜麵包、Latte→拿鐵），只有店名或品牌才可音譯；除非 name 本來就是純中文，否則 zh 不可與 name 相同。`;
+{"currency":"ISO 幣別代碼","date":"YYYY-MM-DD，看不到就空字串","items":[{"name":"品項原文","zh":"繁體中文翻譯","amount":數字,"category":"餐飲|交通|住宿|購物|娛樂|門票|伴手禮|其他"}]}
+規則：amount 為該品項小計（含數量）；排除小計、合計、找零、付款方式；稅金或服務費當獨立品項。name 保留收據原文，但去掉開頭的單字標記（如 専、軽、※、*）；zh 一律是繁體中文翻譯，日文、英文品名都要翻成中文意思（例如 メロンパン→哈密瓜麵包、Latte→拿鐵），只有店名或品牌才可音譯；除非 name 本來就是純中文，否則 zh 不可與 name 相同。景點、設施、展覽的入場券歸「門票」；買來送人的土產、名產歸「伴手禮」。`;
 async function gem(parts){const key=localStorage.getItem('tl_key');if(!key)throw Error('請先到「設定」貼上 Gemini API Key');
  const model=localStorage.getItem('tl_model')||'gemini-3.5-flash-lite';
  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
@@ -99,8 +99,8 @@ async function ocr(blob){const b64=await new Promise(ok=>{const r=new FileReader
 // ---- 一句話記帳：自然語言 → 一或多筆花費，直接入帳，可「復原」----
 const qPrompt=t=>`你是旅遊記帳助手。旅程「${t.name}」，外幣 ${t.cur}，成員：${t.members.join('、')}，今天 ${today()}。
 把使用者的一句話拆成一或多筆花費，只回傳 JSON 陣列：
-[{"name":"品項（繁體中文）","amount":數字,"cur":"F 或 TWD","cat":"餐飲|交通|住宿|購物|娛樂|其他","payer":"成員名","split":["成員名"],"date":"YYYY-MM-DD"}]
-規則：沒說幣別→F（外幣 ${t.cur}）；明說台幣、NT、新台幣→TWD；「我」=${t.members[0]}；沒說付款人→${t.members[0]}；沒說分攤→全員；「各付各的」→split 只含付款人；「A跟B分」→split 為 A、B；昨天、前天換算成日期；payer、split 必須是成員名單內的名字。`;
+[{"name":"品項（繁體中文）","amount":數字,"cur":"F 或 TWD","cat":"餐飲|交通|住宿|購物|娛樂|門票|伴手禮|其他","payer":"成員名","split":["成員名"],"date":"YYYY-MM-DD"}]
+規則：沒說幣別→F（外幣 ${t.cur}）；明說台幣、NT、新台幣→TWD；「我」=${t.members[0]}；沒說付款人→${t.members[0]}；沒說分攤→全員；「各付各的」→split 只含付款人；「A跟B分」→split 為 A、B；昨天、前天換算成日期；payer、split 必須是成員名單內的名字。景點、設施、展覽的入場券歸「門票」；買來送人的土產、名產歸「伴手禮」。`;
 const qbar=()=>`<div class="card q"><input id=qi placeholder="✨ 例：午餐拉麵 1200 我付" enterkeyhint=send onkeydown="if(event.key==='Enter')quick()"><button id=mic class=ghost onclick="mic()">🎤</button><button id=qb class=pri onclick="quick()">記</button></div>`;
 async function quick(){const v=$('#qi').value.trim();if(!v)return;const t=trip(),b=$('#qb');b.disabled=true;b.textContent='…';
  try{const d=await gem([{text:qPrompt(t)+'\n使用者輸入：'+v}]),a=Array.isArray(d)?d:(d.items||[d]),ids=[],m=t.members;
